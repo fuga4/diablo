@@ -32,13 +32,29 @@ dialog{background:var(--paper);color:var(--fg);width:min(560px,94vw);max-height:
 @media(max-width:639px){#skills>details{padding:0 10px}.point details{padding:0 10px}.rankpic{padding:10px}.point summary{font-size:15px}.point label{gap:8px}}
 .lesson h3,.welcome h3{margin:0 0 12px}.learn{display:grid;grid-template-columns:auto 1fr;gap:12px;border-top:1px solid var(--line);padding:18px 0 6px}.learn code{padding-top:4px}.learn p{line-height:1.8;margin:6px 0 2px}.lesson .link{font-size:14px;text-decoration-thickness:1px}.welcome{margin:24px 0 32px}.welcome p{max-width:42em}.lesson>p{line-height:1.8}.sheet .row button,.welcome button{height:auto;line-height:1.5;padding:10px 12px}.dock+button{margin:0 0 16px}.road label{line-height:1.5}
 @media(max-width:365px){.bar .logo{padding:0;white-space:nowrap;font-size:14px}.logo i{margin-right:3px}.bar select{font-size:13px;padding:0;max-width:38%}.hero svg{margin-top:0}}
+.lifeGlass{--deep:#4b030f;--liquid:#c61429;--light:#ff6350;--tint:#ffaaa1}
+.spiritGlass{--deep:#022e37;--liquid:#098d90;--light:#50e4d1;--tint:#8af5e7}
+.globe{display:inline-block;position:relative;border-radius:50%;width:1em;height:1em;vertical-align:-.11em;flex:none;background:radial-gradient(ellipse at 33% 17%,#fff 0%,transparent 16%),radial-gradient(circle at 52% 64%,var(--light),var(--liquid) 48%,var(--deep) 77%);border:1px solid var(--deep);margin-right:.28em}
+.orbPanel{background:#191918;color:#faf6ed;border-radius:12px;padding:20px 12px;margin:12px 0 16px}
+.orbs{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px}.orbs b{color:var(--tint);font-size:18px}.orbs small{color:#ded9ce;font-size:14px;display:block;margin-top:4px}
+.vessel{position:relative;width:clamp(88px,27vw,136px);aspect-ratio:1;border-radius:50%;padding:5px;background:linear-gradient(135deg,#544d45,#dec69a 24%,#554937 41%,#151411 64%,#ac946d 84%,#322e28);margin:14px auto 10px}
+.crystal{position:relative;overflow:hidden;border-radius:50%;height:100%;background:radial-gradient(ellipse at 50% 80%,var(--deep),#121317 75%);border:2px solid #100f0e}
+.liquid{position:absolute;bottom:0;left:0;width:100%;height:var(--level);background:radial-gradient(ellipse at 40% 18%,var(--light),transparent 46%),radial-gradient(ellipse at 63% 60%,var(--liquid),transparent 62%),linear-gradient(142deg,var(--liquid),var(--deep));transition:height .35s ease}
+.liquid:before{content:'';position:absolute;left:-5%;width:110%;top:-2px;height:6px;background:var(--light);border-radius:50%}
+.crystal:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 11% 5% at 35% 13%,#fff9,transparent),radial-gradient(circle at 50% 57%,transparent 52%,#0006 68%),linear-gradient(156deg,#fff4,transparent 42%,#0004 70%,#fff3);border-radius:50%;border:1px solid #ffffff4f}
+.orbNum{display:block;font:16px system-ui;font-variant-numeric:tabular-nums}.orbPanel .caption{color:#c7c4bb;display:block;font-size:12px;text-align:center;margin:14px 0 0}
+.orbSwitch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.orbSwitch button{padding:6px 4px;font-size:14px}.orbSwitch button:first-child{grid-column:1/-1}.orbNote{margin:16px 0;border-left:3px solid var(--line);padding:4px 0 4px 12px}.orbNote p{margin:6px 0;line-height:1.7}
+.glance{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 0;font-size:15px}.glance span{white-space:nowrap}
+.gaugeRow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.gaugeRow p{margin:3px 0;font-size:15px}.gaugeRow svg{width:44px;height:44px;flex:none}.hudGuide details{padding:0 12px}.hudGuide details small{display:block;line-height:1.65}.hudGuide details .gaugeRow:last-child{padding-bottom:20px}
+@media(prefers-reduced-motion:reduce){.liquid{transition:none}}
+.hudLink{width:100%;padding:12px 14px;justify-content:center;margin:12px 0}.hudLink span:last-child{font-size:14px;text-decoration:underline;text-underline-offset:4px}.explain:has(.globe){white-space:nowrap}.orbSwitch button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 </style>
 <header><div class=bar><button class="plain logo" onclick="go(0)"><i>Ⅳ</i>旅人の攻略手帳</button><nav id=nav></nav><select aria-label="配色" id=theme><option value=auto>端末に合わせる</option><option value=light>☀ ライト</option><option value=dark>☾ ダーク</option></select><button id=menu aria-label="目次" onclick="nav.classList.toggle('show')">☰</button></div></header>
 <main><div class=hero id=hero><div class=tag>NINTENDO SWITCH 2　 /　 SEASON 16</div><h1>ディアブロ IV<br>初心者ガイド</h1><p>骸骨の仲間と一緒に戦う方法を、<br>最初の一振りから順に説明します。</p><div class=tag>天因人果　 ·　 2026.12.20　 /　 3.3.1</div>
 <svg viewBox="0 0 540 340" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="329" cy="150" r="105" fill="var(--orange)"/><g id=art fill="currentColor"></g></svg></div>
 <div id=search><input id=q type=search placeholder="例：赤い球、骸骨が増えない" aria-label="用語や装備を検索（物語を除く）"></div><div id=view></div></main>
 <dialog id=help aria-labelledby=helpTitle><div class=row><small>用語の説明</small><button onclick="$('help').close()">閉じる ×</button></div><h3 id=helpTitle></h3><div id=helpBody></div><button onclick="$('help').close()">元の場所に戻る</button></dialog>
-<footer>非公式攻略手帳　 /　 Nintendo Switch 2　 ·　 シーズン16<br><span id=save>チェックと配色はこのブラウザに保存します。ファイルの移動や閲覧アプリの変更で引き継げない場合があります。</span><p><button onclick="scrollTo(0,0)">ページ上部へ ↑</button></p></footer>
+<footer>非公式攻略手帳　 /　 Nintendo Switch 2　 ·　 シーズン16<br><span id=save>チェックと配色はこのブラウザに保存します。ファイルの移動や閲覧アプリの変更で引き継げない場合があります。</span><p><button onclick="window.scrollTo(0,0)">ページ上部へ ↑</button></p></footer>
 <script>
 const $=s=>document.getElementById(s)
 let seed=45,r=()=> (seed=seed*16807%2147483647)/2147483647,ink=''
@@ -71,9 +87,9 @@ const data=[null,{
 ['白・青・黄・オレンジ ｜ レア度と祖霊','白はノーマルで追加特性なし、青はマジックで通常の特性が最大2つ、黄はレアで最大3つが目安です。行数が同じ場合もあるので、色と装備名の下にある種類を見ましょう。\nオレンジ色のレジェンダリーは化身付きです。黄色いレアに化身を刻印してもオレンジ色になります。毎秒ダメージや知力はそのままです。\nユニークは名前と固有効果が決まった装備で、紫の神秘のユニークは特に希少。初入手は保管。\n祖霊は上位の装備区分。トーメントで探す目標になる。拡張のキューブ加工をする頃には青や黄にも素材としての価値がある。レア度だけで一括処分しない。'],
 ['化身・力の古文書・刻印','装備の説明に「ミニオンが長く生きているほど、与えるダメージが増える」といった特別な効果が書かれていることがあります。レジェンダリー装備に付くこの効果を「化身」と呼びます。ミニオンは、自分が呼んだ骸骨やゴーレムのことです。\n今の鎌の化身を新しい鎌でも使いたいときは、「力の古文書」を開きます。これは、今までに使えるようになった化身を確認する一覧です。\n化身は、対象のダンジョンを初めてクリアしたり、化身付きの装備を鍛冶屋で分解したりすると登録できます。分解した品はなくなるので、今使っている唯一の武器なら先に代わりを用意しましょう。\n街の秘術師で登録済みの化身を装備に付ける操作が「刻印」です。元の化身は上書きされます。確定する前に、完成後の説明と費用を確認してください。']],
 '戦闘中に出る言葉':[
-['精髄・死体・血のオーブ','骸骨の魔法使いと剣を持つ戦士は、仲間になる方法が違います。ボタンを押しても仲間が増えないときは、まずどちらを呼びたいのか確認しましょう。\n〈スケルトンメイジ〉は、技を使うための力「精髄」を消費します。基本の消費量は1体につき30です。足りないときは回復を待つか、序盤なら〈鎌切り〉を当てます。\n〈スケルトンウォーリア〉は、敵を倒した場所に残る「死体」を使います。技を画面下の使用枠に入れた状態で、死体の近くで少し待ってみましょう。\n地面に出る赤い球のうち「血のオーブ」は回復に使います。今季は拾うと仲間も回復します。戦士を増やす材料や、ポーションの残り回数とは別です。'],
+['精髄・死体・血のオーブ','画面下の青緑の球は精髄、赤い球はライフです。術師を呼ぶと減るのは精髄で、ライフは減りません。空になっても倒れません。\n〈スケルトンメイジ〉は、技を使うための力「精髄」を消費します。基本の消費量は1体につき30です。足りないときは回復を待つか、序盤なら〈鎌切り〉を当てます。\n〈スケルトンウォーリア〉は、敵を倒した場所に残る「死体」を使います。技を画面下の使用枠に入れた状態で、死体の近くで少し待ってみましょう。\n地面に出る赤い球のうち「血のオーブ」は回復に使います。今季は拾うと仲間も回復します。戦士を増やす材料や、ポーションの残り回数とは別です。'],
 ['ミニオン・召喚・生贄','「召喚」は仲間を呼び出すことです。そうして一緒に戦う仲間を、ゲームでは「ミニオン」と呼びます。この手帳では「配下」と書くこともあります。\n装備に「ミニオンの攻撃速度」とあれば、呼んだ仲間がどれくらい速く攻撃するかに関わります。「スケルトンメイジ」とだけあれば、戦士やゴーレムにも同じ効果があるとは限りません。\n仲間の種類を変える画面が「死者の書」です。「生贄」を選ぶと別の強化を得る代わりに、骸骨の数が減ったりゴーレムの攻撃が弱くなったりします。最初は生贄を使わずに、仲間を揃えてみましょう。'],
-['ライフ・障壁・強化・防御力・耐性','赤い球が現在のライフです。敵の攻撃を受けると減り、空になると倒れます。回復できる上限が「最大ライフ」です。\n「障壁」がある間は、ライフが減る前に一時的な盾がダメージを受けてくれます。「強化」は、減ったライフを時間をかけて回復させるための蓄えです。\n防御力や耐性は、攻撃を受けたときの被害を減らします。炎を使う敵のときだけ急にライフが減るなら、装備の「火炎耐性」を見てみましょう。'],
+['ライフ・障壁・強化・防御力・耐性','画面下の赤い球が現在のライフです。青緑の球は技を使うための精髄です。敵の攻撃を受けると減り、空になると倒れます。回復できる上限が「最大ライフ」です。\n「障壁」がある間は、ライフが減る前に一時的な盾がダメージを受けてくれます。「強化」は、減ったライフを時間をかけて回復させるための蓄えです。\n防御力や耐性は、攻撃を受けたときの被害を減らします。炎を使う敵のときだけ急にライフが減るなら、装備の「火炎耐性」を見てみましょう。'],
 ['知力・クリティカル・幸運の一撃','知力はネクロマンサーのスキルで与えるダメージに関わる能力です。「知力＋18」は知力が18増える意味です。敵に与えるダメージがそのまま18増えるわけではありません。\nクリティカルヒットは普段より大きなダメージを与える攻撃です。クリティカルヒット率は起こりやすさ、クリティカルヒットダメージは起きたときに増えるダメージを表します。\n「幸運の一撃」は、攻撃が当たったときに特別な効果が起きる仕組みです。スキル側の確率が20%で、効果がそのうち10%の確率で起きる例なら、1回の判定で効果が起きる確率は約2%です。'],
 ['脆弱・操作障害・抑圧不可','戦闘中に敵のそばに「脆弱」と出たら、その敵がいつもより大きなダメージを受ける状態です。戦士と一緒にその敵を狙ってみましょう。\n動きが遅くなるスロウや、動けなくなるスタンなどをまとめて「操作障害」と呼びます。術師の攻撃を強くする条件にも使われます。\n自分の動きが止められたら、「抑圧不可」を得る技が役に立ちます。手帳の14点目まで進めると、ゴーレムに命令して拘束から抜け出せます。攻撃は受けるので、動けるうちに安全な場所へ移ります。'],
 ['クールダウン・バフ・デバフ・加算と乗算','技を使った後にボタンの上に秒数が出たら、次に使えるまでの待ち時間です。これを「クールダウン」と呼びます。短くなると同じ戦闘で奥義をもう一度使えることがあります。\n味方を強くする効果を攻略記事では「バフ」、敵の能力を下げる効果を「デバフ」と呼びます。例えば、命令した後に戦士が強くなるのは前者、衰弱で敵の動きが遅くなるのは後者です。\n装備の細かな数字を比べたいときは［+］と［x］も見ます。元のダメージ100にすでに50%が足されている例では、同じ種類の加算に20%を足すと170です。今の150に別の倍率で20%を掛けて増やす場合は180です。'],
@@ -232,7 +248,7 @@ function tracker(){
  [0,10,20,27,41,55,69,80].map((a,k,arr)=>{let b=arr[k+1]||83;return '<details id=g'+k+'><summary>'+(a+1)+'〜'+b+' 点　'+['召喚を揃える','死体と呪い','奥義と変化','術師を育成','戦士を育成','ゴーレムを育成','奥義を育成','予備・余った場合'][k]+'</summary>'+steps.slice(a,b).map((_,j)=>pointRow(a+j)).join('')+'</details>'}).join('')+'<button onclick="if(confirm(\'ポイントの記録をすべて消しますか？\')){done.clear();put(\'done\',[]);go(3)}">チェックをリセット</button>'
 }
 
-const titles=['ホーム','はじめに','用語・仕組み','スキル振り','装備・強化','報酬・周回','ストーリー'],desc=['','キャラクターを作り、敵の攻撃を避けながら最初の街を目指します。','画面の赤い球や、装備に並んだ数字の意味を図と一緒に確認できます。','ポイントを一つ使うたびに、次に覚える技と戦い方の変化を確認できます。','拾った鎌を使うか迷ったときや、街で装備を強くしたいときに。','箱の開け方から、欲しい装備を探して同じ場所を繰り返し遊ぶ方法まで。','遊んだ章だけを開いて、登場人物の関係や旅の目的を振り返れます。']
+const titles=['ホーム','はじめに','用語・仕組み','スキル振り','装備・強化','報酬・周回','ストーリー'],desc=['','キャラクターを作り、敵の攻撃を避けながら最初の街を目指します。','赤いライフと青緑の精髄、装備に並んだ数字の意味を図で確認できます。','ポイントを一つ使うたびに、次に覚える技と戦い方の変化を確認できます。','拾った鎌を使うか迷ったときや、街で装備を強くしたいときに。','箱の開け方から、欲しい装備を探して同じ場所を繰り返し遊ぶ方法まで。','遊んだ章だけを開いて、登場人物の関係や旅の目的を振り返れます。']
 const btn=i=>'<button onclick="go('+i+')">'+titles[i]+'</button>'
 $('nav').innerHTML=titles.map((_,i)=>btn(i)).join('')
 
@@ -250,10 +266,10 @@ const sources=`<details><summary>参照資料と対応バージョン</summary><
 let page=0
 function go(i){page=i;$('q').value='';$('nav').classList.remove('show');Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-current',j==i));$('hero').hidden=!!i;$('search').hidden=i==6;$('search').style.marginTop=i?'24px':'0'
 render(i)
-if(i==3)update();scrollTo(0,0)}
+if(i==3)update();window.scrollTo(0,0)}
 const searchExamples=[
  ['ライフ・障壁','赤い球 赤い玉 体力 体力ゲージ 回復したい 体力が減る ポーションの使い方'],
- ['精髄・死体','魔法が使えない 精髄がない 精髄が足りない 精髄のため方 マナ エネルギー'],
+ ['精髄・死体','青い球 青い玉 青緑の球 青緑色の球 水色の球 緑の球 青ゲージ 魔法が使えない 精髄がない 精髄が足りない 精髄のため方 マナ エネルギー'],
  ['死体を作る','骸骨が増えない 骨が増えない 戦士が増えない 兵士の呼び方 骸骨を増やす スケルトンを増やす'],
  ['スキルが灰色','技が出ない 技が使えない ボタンが押せない 召喚できない 仲間が出ない 骸骨が出ない'],
  ['ネクロマンサーは最初','骸骨を呼ぶ 骸骨の呼び方 骨の出し方 仲間を増やす 仲間の呼び方'],
@@ -265,12 +281,12 @@ const searchExamples=[
  ['表の見方','どれに振る 振り方 何に振る スキルの振り方']]
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 $('q').oninput=function(){let s=norm(this.value.trim());if(!s){go(page);return}
-$('hero').hidden=true;scrollTo(0,0);let html='',n=0
+$('hero').hidden=true;window.scrollTo(0,0);let html='',n=0
 const hits=words.filter(w=>s.split(/\s+/).every(k=>norm(w.term).includes(k)))
 if(hits.length){html='<h3>用語早見辞典</h3>'+lexRows(hits);n=hits.length}
 for(let i=1;i<=5;i++){let l=Object.values(data[i]).flat();if(i==3)l=l.concat(steps.map((x,j)=>['第'+(j+1)+'点　'+x,hint(j)+'\n'+effect(j).slice(2,4).join('\n')]))
 let hit=l.filter(x=>s.split(/\s+/).every(k=>norm(x.join(' ')+' '+(searchExamples.find(([prefix])=>x[0].startsWith(prefix))?.[1]||'')).includes(k)));n+=hit.length;if(hit.length)html+='<h3>'+btn(i)+'</h3>'+hit.map(guide).join('')}
-$('view').innerHTML='<section><div class=row><small>検索結果 '+n+'件 ・ 物語を除く</small><button onclick="go(page)">検索を閉じる</button></div>'+(html||'<p>「赤い球」「骸骨が増えない」「装備の色」など、画面に見えるものや起きていることでも探せます。</p>')+'</section>'}
+$('view').innerHTML='<section><div class=row><small>検索結果 '+n+'件 ・ 物語を除く</small><button onclick="go(page)">検索を閉じる</button></div>'+(/球|玉|らいふ|精髄|青げーじ/.test(s)?hudLink():'')+(html||'<p>「赤い球」「骸骨が増えない」「装備の色」など、画面に見えるものや起きていることでも探せます。</p>')+'</section>'}
 const extra=`1|進行順に見る冒険の手引き
 最初の30分 ｜ 何を覚える？|最初の30分は、敵の攻撃を避けることと、覚えた技を自分で使えることを目標にしてみましょう。|雪道で敵に会ったら、左スティックで敵のほうを向きます。〈鎌切り〉は自分の目の前を攻撃する技です。届かなければ少しだけ近づいてみましょう。|敵が大きく振りかぶったら、いったん攻撃ボタンを離して横へ動きます。歩いて間に合わないときに回避を使います。敵の正面に立ち続けないのがコツです。|新しい技を覚えたら、画面下にその技の絵があるか確認します。絵がなければスキル画面でボタンに割り当ててください。画面下に表示されたボタンを押して技が出れば準備完了です。
 最初の街 ｜ 買い物と整理の順番|街に着いたら、最初にバッグを開いてみましょう。まだ何も身に着けていない場所があれば、拾った装備を一つ選んで装備してみてください。|次は武器です。同じ種類の鎌が二つあれば、まず「毎秒ダメージ」を見比べます。どちらがよいか迷ったら、もう一方を街の保管箱に入れます。後から取り出して試せます。|最後に地図で鍛冶屋を探します。いらない装備を一つだけ「分解」してみましょう。元の装備がなくなり、代わりに装備を強くするための素材が手に入ります。初めてのときは、まとめて分解せず一つずつ選ぶと安心です。
@@ -378,7 +394,7 @@ const necroLessons=[
  ['死者の書 ｜ まず選びたい3種類','ネクロマンサー専用の「死者の書」は、呼び出す仲間の種類を決める画面です。スキル画面で技を覚えることと、死者の書で仲間の特徴を選ぶことは別です。\n戦士は散兵を選び、前に出る人数を確保します。術師は冷気を選び、敵の動きを遅くして攻撃できる時間を増やします。ゴーレムは血を選び、命令したときの自分の回復を支える強化を活用します。\n選べない種類は今のままで進め、解放後に切り替えます。序盤は生贄を選ばず、先に3種類を揃えます。生贄は仲間の数や威力を代償に別の強化を得るための選択です。']]],
  [2,'仲間を呼ぶ条件と、装備で伸ばせる能力',[
  ['精髄が足りないときの計算','戦闘で使う精髄を、術師を呼ぶ分と自分が攻撃する分に分けます。装備による軽減がなければ術師1体は30、衰弱は10、8点目を取った刈り取りは16です。\n例えば残り60で術師が2体足りないとき、先に2体呼べば60を使い切ります。危険な敵が来ているなら先に衰弱を使い、1体呼んで20残す方法もあります。\n序盤は鎌切りを当てて精髄を補給。死者の軍勢と入れ替えた後は、仲間に任せて回復を待ち、刈り取りの連打を控えます。'],
- ['死体・血のオーブ・精髄の使い分け','戦士を増やすのに使うのが死体、術師を呼ぶのに使うのが精髄、ライフを回復するために拾うのが血のオーブです。赤い球を拾っても戦士は増えません。\n戦士が足りず敵の死体がないときは、12点目の効果を選んだ刈り取りを使います。戦士が近くの死体から起きる前に遠くへ走らないようにしましょう。\nほかの型で使うコープスエクスプロージョンも死体を消費します。戦士が減っているときに先に爆破すると、補充用の材料がなくなります。この表では死体を戦士に回します。'],
+ ['死体・血のオーブ・精髄の使い分け','戦士を増やすのに使うのが死体、術師を呼ぶのに使うのが精髄、ライフを回復するために拾うのが血のオーブです。地面にある赤い球を拾っても戦士は増えません。\n戦士が足りず敵の死体がないときは、12点目の効果を選んだ刈り取りを使います。戦士が近くの死体から起きる前に遠くへ走らないようにしましょう。\nほかの型で使うコープスエクスプロージョンも死体を消費します。戦士が減っているときに先に爆破すると、補充用の材料がなくなります。この表では死体を戦士に回します。'],
  ['知力・攻撃速度・スキルランクを比べる','知力はネクロマンサーのスキル攻撃を広く支えます。特定のスキルのランクは名前が一致する技を伸ばします。表示が「ボーンスピアのランク＋2」なら、今回使う術師のランクは増えません。\n攻撃速度は同じ時間に出せる攻撃の回数に関わります。説明が「ミニオンの攻撃速度」なら、伸びる対象は仲間です。「自分が攻撃したとき」が条件なら、後ろで待っているだけで発動するとは限りません。\nどちらを選ぶか迷ったら、まず自分が生き残れる防御を確保。そのうえで術師のランク、ミニオンへの効果、知力の順に候補を調べます。数値の大小や失う化身も確認してください。']]],
  [4,'召喚型の装備を選ぶ実例',[
  ['自分だけ倒れる ｜ 胸当てと脚甲を比べる','例として今の胸当ては防御力300、最大ライフ＋100。拾った胸当ては防御力320で、ライフの追加がありません。交換すると防御力は20増えますが、最大ライフの加算を100失います。\nこの二つの数値は直接足し引きできません。最初は両方を残し、装備を替えた後の最大ライフと防御の詳細を見ます。特定の属性だけが痛い場合は、その耐性を補う指輪や宝石も確認します。\nゴーレムの命令で敵の注意を引き、危険な床を離れることも忘れずに。自分が倒れるなら、術師の攻撃を増やすより先にこの問題を解決しましょう。'],
@@ -389,14 +405,45 @@ const necroLessons=[
  ['奈落の報酬 ｜ どのグリフから育てる？','まずパラゴンボードに装着中のグリフを確認します。術師中心なら術師や召喚に効くもの、ゴーレム中心ならゴーレムに効くものが候補です。\nボードの穴に入れたグリフを選び、周りに必要な能力値があるか確認。例えば範囲内で知力が不足しているなら、離れた盤面の知力を取る前に、その穴の近くで取れるマスを探します。\n奈落の最後は実際に装着しているものを優先します。今使っていない技だけを強くするグリフは、今後その型を試すときまで保留できます。']]]]
 const addedGuides=[]
 for(const [i,title,list] of necroLessons){data[i][title]=list;addedGuides.push(...list)}
+function globe(type){return '<i class="globe '+type+'Glass" aria-hidden="true"></i>'}
+function glance(){return '<div class=glance><span>'+globe('life')+'赤い球はライフ</span><span>'+globe('spirit')+'青緑の球は精髄</span></div>'}
+const scenes=[
+ [100,100,'戦闘を始める前','赤い球は自分の残りの体力です。青緑の球は、術師を呼んだり技を使ったりするための力です。下の説明を読む前に、二つの場面を切り替えてみてください。'],
+ [35,100,'赤い球が減りました','この例では敵の攻撃でライフが100から35に減りました。空になると倒れます。攻撃をいったん休み、危険な場所から離れてポーションを使いましょう。精髄が十分あっても、ライフの代わりにはなりません。'],
+ [100,70,'青緑の球が減りました','〈スケルトンメイジ〉を1体呼ぶと、基本の消費量は精髄30です。100から70に減ってもライフはそのままです。精髄が空になっても倒れません。次の召喚には回復を待つか、序盤なら〈鎌切り〉を敵に当てましょう。']
+]
+function orbDemo(n){
+ const [life,spirit,title,note]=scenes[n]
+ for(const [id,amount] of [['life',life],['spirit',spirit]]){
+  $(id+'Fill').style.setProperty('--level',amount+'%')
+  $(id+'Num').textContent=amount+' / 100'
+ }
+ document.querySelectorAll('.orbSwitch button').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+ $('orbTitle').textContent=title;$('orbHint').textContent=note
+}
+function vessel(key,name,desc){
+ return '<div class="'+key+'Glass"><b>'+name+'</b><div class=vessel aria-hidden=true><div class=crystal><div class=liquid id='+key+'Fill style="--level:100%"></div></div></div><span class=orbNum id='+key+'Num>100 / 100</span><small>'+desc+'</small></div>'
+}
+function hud(){
+ return `<article id=hud class="sheet hudGuide"><h3>画面下の二つの球の見方</h3>
+<p>ネクロマンサーでは、左の赤い球が「ライフ」、右の青緑の球が「精髄」です。技のボタンが二つの球の間に並ぶ配置もあります。色の付いた部分の高さが、今の残りの量です。</p>
+<div class=orbPanel><div class=orbs>`+vessel('life','ライフ','赤 ｜ 自分の体力')+vessel('spirit','精髄','青緑 ｜ 技を使う力')+`</div><small class=caption>説明用の図です。どちらも上限を100とした例です。</small></div>
+<div class=orbSwitch role=group aria-label="戦闘中の場面を選ぶ"><button aria-pressed=true onclick="orbDemo(0)">戦闘前に戻す</button><button aria-pressed=false onclick="orbDemo(1)">攻撃を受ける</button><button aria-pressed=false onclick="orbDemo(2)">術師を1体呼ぶ</button></div>
+<div class=orbNote aria-live=polite><b id=orbTitle>`+scenes[0][2]+`</b><p id=orbHint>`+scenes[0][3]+`</p></div>
+<details><summary>ほかの赤い印や、技の上の数字も見分ける</summary>
+<div class=gaugeRow><svg viewBox="0 0 48 48" aria-hidden=true><path fill="#702636" stroke="#ad8a5b" stroke-width="2" d="M17 6h14v12l9 9v10l-6 6H14l-6-6V27l9-9Z"/><path fill="#ef4545" d="M13 28h22v8l-4 4H17l-4-4Z"/><path fill="#b39a70" d="M14 3h20v8H14z"/><path d="M24 23v12m-6-6h12" stroke="#fff" stroke-width="3"/></svg><div><b>小さな瓶 ｜ ポーション</b><p>赤いライフを回復するために使います。瓶のそばの数字は使える残り回数です。精髄をためたいときに飲む必要はありません。</p></div></div>
+<div class=gaugeRow><svg viewBox="0 0 48 48" aria-hidden=true><ellipse cx="24" cy="39" rx="21" ry="4" fill="#af373744"/><circle cx="24" cy="24" r="13" fill="#b71235" stroke="#ff7064" stroke-width="2"/><circle cx="20" cy="19" r="4" fill="#ffffff88"/></svg><div><b>地面に現れる赤い球 ｜ 血のオーブ</b><p>近づいて拾うと回復します。画面下にいつも表示されるライフの球とは別です。今季は召喚した仲間の回復にも役立ちます。</p></div></div>
+<div class=gaugeRow><svg viewBox="0 0 48 48" aria-hidden=true><rect x="3" y="3" width="42" height="42" rx="6" fill="#26251e" stroke="#aa9674" stroke-width="2"/><path fill="#767570" d="M24 24V5a19 19 0 0 1 19 19Z"/><text x="24" y="33" text-anchor="middle" font-size="24" fill="#fff">3</text></svg><div><b>技の上で減っていく数字 ｜ 待ち時間</b><p>例えば「3、2、1」と減るときは、その技をもう一度使えるまでの秒数です。これをクールダウンといいます。精髄が満タンでも、待ち時間のある技はすぐには使えません。</p></div></div>
+</details></article>`
+}
 const lessons=[null,
  ['最初の街までの進め方','ネクロマンサーは、骸骨などの仲間を呼んで一緒に戦う職業です。仲間を呼ぶことを「召喚」といいます。最初は一人で戦い、技を覚えると少しずつ仲間が増えます。',[
  ['冒険を始める','職業は「ネクロマンサー」、難易度は「ノーマル」を選びます。物語を最初から読む場合は、本編の序章から始めましょう。','どこから始める','作成画面の選択肢を一つずつ見る'],
  ['最初の敵と戦う','敵が近づいたら正面を向いて攻撃します。大きく振りかぶったら横へ移動してみましょう。まだ骸骨を呼べなくても、序盤はこの戦い方で進めます。','一戦の流れ','回避と攻撃を練習する'],
  ['街で帰り道を作る','街に着いたら、地面の円い紋章を調べます。これは後から地図でこの街を選んで戻れるようにするための目印です。','ウェイポイント','冒険の途中で街に戻る方法を見る']]],
- ['戦闘中の画面で、まず見るところ','敵と戦い始めたら、まず画面下の赤い球を見てみましょう。次に、骸骨の仲間を呼べるようになったときに、どこを見ればよいかを説明します。',[
+ ['戦闘中に見る順番','迷ったときは、まずライフを見て自分の安全を確かめます。次に、呼びたい仲間に合わせて精髄か地面の死体を確認します。',[
  ['赤い球は「ライフ」です','画面下の赤い球は、自分があとどれくらい攻撃に耐えられるかを表します。敵の攻撃を受けると赤い部分が減ります。空になると倒れるので、大きく減ったら敵から離れてポーションで回復します。','最大ライフと','ライフの上限を増やす装備を見る'],
- ['技を使うと減るのが「精髄」です','精髄は、骸骨の魔法使いを呼んだり攻撃したりするときに使う力です。例えば、精髄が60あると、通常は1体に30使う魔法使いを2体呼べます。','精髄が足りないとき','精髄のため方と使い方を見る'],
+ ['青緑の球は「精髄」です','青緑の球は、骸骨の魔法使いを呼んだり、〈刈り取り〉で攻撃したりすると減ります。例えば、精髄が60あると、通常は1体に30使う魔法使いを2体呼べます。','精髄が足りないとき','精髄のため方と使い方を見る'],
  ['戦士を呼ぶときは地面を見ます','剣を持つ骸骨の戦士は、敵を倒した場所に残る「死体」から起き上がります。戦士の技を画面下のボタンに割り当てたら、敵を倒した場所で少し待ってみてください。','死体を作る','戦士が増える仕組みを見る']]],
  ['最初の1ポイントを使う方法','レベルが上がると、技を覚えたり強くしたりするための「スキルポイント」が手に入ります。このページでは、骸骨の仲間を呼んで戦う方法を一つずつ紹介します。',[
  ['ゲームで〈鎌切り〉を選ぶ','スキル画面を開き、「基本」の中にある〈鎌切り〉に1ポイント使いましょう。画面下に技の絵が出たら、そのボタンで攻撃できます。目の前の敵を鎌で攻撃し、ほかの技に使う精髄をためられる技です。','鎌切りと刈り取り','似た名前の〈刈り取り〉との違いを見る'],
@@ -408,9 +455,11 @@ const lessons=[null,
  ['バッグに箱が入ったら','報酬が箱に入った状態で渡されることがあります。街で持ち物に空きを作り、箱を選んで開きます。装備が地面に出たら、それも拾ってください。','鍵・紋章','箱や書巻、鍵の使い方を見る'],
  ['シーズン画面にお知らせが出たら','今季の目標を達成しているかもしれません。シーズン画面で達成済みの目標を確認し、受け取れる報酬を選びましょう。技を強くするポイントをもらえることもあります。','シーズンランク','シーズンランクと報酬の関係を見る']]]
 ]
+function showHud(){go(2);visit('hud')}
+function hudLink(){return '<button class="glance hudLink" onclick="showHud()"><span>'+globe('life')+'ライフ</span><span>'+globe('spirit')+'精髄</span><span>球の見方を図で確認 ›</span></button>'}
 function opening(i){
  const [t,intro,rows]=lessons[i]
- return '<article class="sheet lesson"><h3>'+t+'</h3><p>'+intro+'</p>'+rows.map(([title,p,key,action],n)=>'<div class=learn><code>'+pads(n+1)+'</code><div><b>'+title+'</b><p>'+p+'</p><button class=link onclick="explain('+identify(key)+')">'+action+' ›</button></div></div>').join('')+'</article>'
+ return '<article class="sheet lesson"><h3>'+t+'</h3><p>'+intro+'</p>'+([1,3].includes(i)?hudLink():'')+rows.map(([title,p,key,action],n)=>'<div class=learn><code>'+pads(n+1)+'</code><div><b>'+title+'</b><p>'+p+'</p><button class=link onclick="explain('+identify(key)+')">'+action+' ›</button></div></div>').join('')+'</article>'
 }
 const practice=[null,
  ['初めて仲間を呼べるようになったら','この手帳の順番では、4点目で骸骨の魔法使い、6点目で戦士が仲間になります。まずは魔法使いを1体呼び、自分が移動する間も攻撃してくれる様子を見てみましょう。',[['ネクロマンサーは最初','仲間を呼ぶ順番'],['死者の書 ｜','「死者の書」で仲間の種類を選ぶ']]],
@@ -452,7 +501,7 @@ for(const line of `装備
 ソケット・穴|装備なら宝石やルーン、パラゴンならグリフを入れる場所。|宝石商
 チャーム・護符|タリスマンに入れる品。セット成立に必要な個数を見る。|ホラドリムのキューブ
 戦闘
-ライフ|なくなると死亡する体力。障壁と分けて見る。|ライフ・
+ライフ|画面下の赤い球。攻撃を受けて減ったらポーションで回復します。|ライフ・
 ダメージ軽減|受ける被害を抑える効果。適用条件に注意。|防御の比較
 操作障害|移動や行動を制限する効果の総称。|脆弱・
 クールダウン・クールダウン短縮|再使用までの待ち時間と、その短縮。|クールダウン・
@@ -471,7 +520,7 @@ for(const line of `装備
 ヘイト・挑発|敵が誰を狙うか、または狙いを引きつける効果。|挑発・
 バースト・瞬間火力|短い攻撃機会に大きなダメージをまとめること。|ダウンゲージ・
 召喚
-精髄・エッセンス|ネクロマンサーが技を使うために消費する資源。|精髄・
+精髄・エッセンス|画面下の青緑の球。術師を呼ぶと減り、時間がたつと回復します。|精髄・
 死体・Corpse|倒した敵や技から生じる戦場の材料。|精髄・
 血のオーブ|拾って回復する球。ポーションとは別。|精髄・
 ミニオン・配下|自動で戦う召喚仲間。種類によって補充方法が違う。|ミニオン・
@@ -510,12 +559,13 @@ delete terms['ランク'];terms['スキルランク']=identify('スキルラン�
 delete terms['強化'];delete terms['術師'];delete terms['戦士'];delete terms['首'];delete terms['穴'];delete terms['移動不能']
 const termPattern=new RegExp(Object.keys(terms).filter(k=>terms[k]>=0).sort((a,b)=>b.length-a.length).join('|'),'g')
 function explainText(s,skip=-1,seen=new Set()){
- return s.replace(termPattern,k=>{const id=terms[k];if(id===skip||seen.has(id)||seen.size>=7)return k;seen.add(id);return '<button type=button class=explain aria-label="'+k+'の説明" onclick="explain('+id+')">'+k+'</button>'})
+ return s.replace(termPattern,k=>{const id=terms[k];if(id===skip||seen.has(id)||seen.size>=7)return k;seen.add(id);return '<button type=button class=explain aria-label="'+k+'の説明" onclick="explain('+id+')">'+(['最大ライフ','ライフ'].includes(k)?globe('life'):k==='精髄'?globe('spirit'):'')+k+'</button>'})
 }
 function explain(n){
  const [title,body]=records[n], d=$('help')
  $('helpTitle').textContent=title
  $('helpBody').replaceChildren(...body.split('\n').map(s=>{let p=document.createElement('p');p.textContent=s;return p}))
+ if(/ライフ|精髄|血のオーブ/.test(title))$('helpBody').insertAdjacentHTML('afterbegin',glance())
  d.showModal();d.scrollTop=0
 }
 const rarity=[
@@ -606,6 +656,8 @@ const saved=new Set(get('saved',[]))
 const read=new Set(get('read',[]))
 const pads=n=>String(n).padStart(2,'0')
 const references=[
+['Wowhead ｜ ライフとクラスごとの球の位置（英語）','https://www.wowhead.com/diablo-4/guide/gameplay/health-globe-ui'],
+['Mythic Drop ｜ ネクロマンサーの精髄の色（英語）','https://mythicdrop.com/guide/diablo-4-necromancer-class'],
 ['Icy Veins ｜ レア度と特性','https://www.icy-veins.com/d4/guides/gear-systems-and-itemization-overview/'],
 ['Wowhead ｜ レアへの刻印','https://www.wowhead.com/diablo-4/guide/vendors-and-crafting/occultist-sigils-aspects-enchanting'],
 ['Blizzard ｜ キューブでレア度を上げる仕組み','https://news.blizzard.com/en-us/article/24243862/catch-up-on-the-diablo-30th-anniversary-spotlight'],
@@ -671,8 +723,8 @@ function resumeStory(){let i=tales.findIndex((_,j)=>!read.has(j));if(i>=0)locate
 const explanations=[["ゲームを始めるときの選択は、後で使える機能や物語の開始地点に関わります。設定が済んでいれば、ここは飛ばせます。","目的地を見つけて出発し、持ち物が増えたら街へ戻るまでの基本操作です。","今いる場所に近い項目だけを開いてください。物語の先の展開には触れていません。","キャラクターが思った方向を向かないときや、目的地で進めなくなったときに確認してください。","レベルは進め方の目安です。物語をゆっくり読んでいる場合は、今使える技に合わせて読み進めましょう。","地図上の目印には、物語を進めるためのものと、後から立ち寄れる場所があります。","呼べる仲間が増えると、ゲーム内の「死者の書」で仲間の特徴を選べるようになります。"],["武器や防具を選ぶと、名前の下にいくつも数字が並びます。気になる表示を一つずつ確認しましょう。","戦闘中に見かけた言葉を、何が起きているのか、次にどう動けばよいのかに分けて説明します。","似た強さの装備を二つ拾ったときに役立つ例です。計算は、装備を細かく比べたくなってからで十分です。","動けないときは、どんな動きができなくなったかを手がかりにします。","ほかの攻略記事で見かける呼び方と、実際のゲームの場面を結びつけて説明します。","装備できる条件や、装備を外したときに変わる数字は、ここから調べられます。","術師や戦士を呼び直すときは、まず呼び方の違いを確認しましょう。"],["技を覚えた後は、使いたいボタンへの割り当ても確認しましょう。","画面下には一度に六つの技を置けます。序盤に使う鎌切りと、後からその枠に入れる死者の軍勢の両方を紹介します。","いつもと違う戦いにくさを感じたら、似ている場面を選んでみましょう。","使ったポイント数と技に表示されるランクが違っても、振り間違いとは限りません。"],["拾った装備を試す前に、今使っている品を残しておくと、いつでも元に戻せます。","今替えたい装備の名前を選んでください。特別な効果が見つからなくても、最初に書いた数字から比べられます。","街の職人ごとにできることが違います。一度にすべての加工をする必要はありません。","数値が大きい品を選ぶか、今の効果を残すか。よくある四つの場面で考えてみましょう。","作業を確定する前に一度読んでおくと、今の装備や効果を失わずに済む場面があります。","自分の身を守る装備と、仲間の攻撃を支える装備の選び方を例で説明します。"],["「天因人果」はシーズン16の名前です。シーズンのキャラクターで遊んでいる場合に確認してください。","地図で場所を選ぶ前に、そこで何をもらえるのかを確認できます。表示されない場所は解放されてからで構いません。","レベル70までは物語を進めて大丈夫です。到達したら、まずパラゴンの最初の一枚を開いてみましょう。","持ち物の名前が分かっているときは、ここで使い道を確認できます。","移動や装備整理も含めた遊び方の例です。無理に時間内に終える必要はありません。","レベル70以降に使うパラゴンボードで、どのマスを選ぶか迷ったときに参考にしてください。","同じ報酬でも、今使っている技によって役立ち方が違います。術師を主役にする場合の例です。"]]
 function build(i){
  const groups=Object.entries(data[i])
- const targets=[[],[['start','冒険を始める前に'],['path','進み具合を記録する']], [['start','ライフと仲間の呼び方'],['lex','用語を探す'],['itemExample','武器の数字を図で読む'],['rarities','装備の色の違い']], [['start','初めて技を覚えるとき'],['skills','次に使う1ポイント'],['branch','技ごとの取得順'],['combat','仲間と戦う位置を図で見る']], [['start','拾った鎌の比べ方'],['rarities','装備の色と化身'],['work','街の職人に頼むこと'],['calcbox','武器の数字を比べる'],['slotlist','部位ごとのおすすめ']], [['start','初めて報酬を受け取るとき'],['where','目的と行き先の一覧']]][i]
- const select='<div class=dock><select aria-label="このページの目次" onchange="visit(this.value);this.selectedIndex=0"><option disabled selected>このページの目次</option>'+targets.map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join('')+groups.map(([t],k)=>'<option value=part'+k+'>'+t+'</option>').join('')+'</select><button onclick="scrollTo(0,0)">上に戻る ↑</button></div>'
+ const targets=[[],[['start','冒険を始める前に'],['path','進み具合を記録する']], [['hud','赤と青緑の球の見方'],['start','ライフと仲間の呼び方'],['lex','用語を探す'],['itemExample','武器の数字を図で読む'],['rarities','装備の色の違い']], [['start','初めて技を覚えるとき'],['skills','次に使う1ポイント'],['branch','技ごとの取得順'],['combat','仲間と戦う位置を図で見る']], [['start','拾った鎌の比べ方'],['rarities','装備の色と化身'],['work','街の職人に頼むこと'],['calcbox','武器の数字を比べる'],['slotlist','部位ごとのおすすめ']], [['start','初めて報酬を受け取るとき'],['where','目的と行き先の一覧']]][i]
+ const select='<div class=dock><select aria-label="このページの目次" onchange="visit(this.value);this.selectedIndex=0"><option disabled selected>このページの目次</option>'+targets.map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join('')+groups.map(([t],k)=>'<option value=part'+k+'>'+t+'</option>').join('')+'</select><button onclick="window.scrollTo(0,0)">上に戻る ↑</button></div>'
  const special=[
  '',
  ()=>practiceBox(1)+'<div id=path>'+roadmap()+'</div>',
@@ -680,7 +732,7 @@ function build(i){
  ()=>'<div id=skills><h3>次に使うスキルポイント</h3><p>表の番号は、技を覚えたり強くしたりするために使ったポイントの合計です。例えば「4点目」は、ゲームで使う4個目のポイントです。キャラクターのレベルとは別に数えます。装備の効果で増えたランクは含めません。</p>'+tracker()+'</div>'+tree()+'<div id=combat>'+practiceBox(3)+overview(3)+battle+'</div>',
  ()=>colors()+'<div id=work>'+workshop()+'</div><div id=calcbox>'+compare+'</div><div id=slotlist>'+overview(4)+'</div>'+practiceBox(4),
  ()=>practiceBox(5)+'<div id=where>'+overview(5)+'</div>'][i]()
- return select+(i===2?lexicon():'')+(i===3&&done.size?'<button class=cta onclick="visit(\'skills\')">記録したところから再開する ↓</button>':'')+'<div id=start>'+opening(i)+'</div>'+special+'<p><small>点線の下線が付いた言葉をタップすると説明が開きます。閉じると、同じ場所から読み続けられます。</small></p><h3>'+['','冒険中に迷ったとき','数字を読み比べたいとき','戦闘で技を使うとき','装備をもう少し工夫したいとき','遊べる時間に合わせて選ぶ'][i]+'</h3><div class=row>'+links[i].map(x=>shortcut(...x)).join('')+'</div>'+groups.map(([t,l],k)=>'<div id=part'+k+'><h3><code>'+pads(k+1)+'</code>　'+t+'</h3><p>'+explanations[i-1][k]+'</p>'+l.map(guide).join('')+'</div>').join('')
+ return select+(i===2?hud()+lexicon():'')+(i===3&&done.size?'<button class=cta onclick="visit(\'skills\')">記録したところから再開する ↓</button>':'')+'<div id=start>'+opening(i)+'</div>'+special+'<p><small>点線の下線が付いた言葉をタップすると説明が開きます。閉じると、同じ場所から読み続けられます。</small></p><h3>'+['','冒険中に迷ったとき','数字を読み比べたいとき','戦闘で技を使うとき','装備をもう少し工夫したいとき','遊べる時間に合わせて選ぶ'][i]+'</h3><div class=row>'+links[i].map(x=>shortcut(...x)).join('')+'</div>'+groups.map(([t,l],k)=>'<div id=part'+k+'><h3><code>'+pads(k+1)+'</code>　'+t+'</h3><p>'+explanations[i-1][k]+'</p>'+l.map(guide).join('')+'</div>').join('')
 }
 function visit(id){const el=$(id);if(el.tagName==='DETAILS')el.open=true;locate(el)}
 function welcome(){
@@ -688,7 +740,7 @@ function welcome(){
 }
 function home(){
  let n=steps.findIndex((_,i)=>!done.has(i))
- return welcome()+'<h3>場面に合わせて読む</h3><div class=grid>'+titles.slice(1).map((t,j)=>'<button class=card onclick="go('+(j+1)+')"><span>↗</span><code>0'+(j+1)+'　 /　 '+(j==5?tales.length+' 章・項目':sheets[j+1].length+' 項目')+'</code><h3>'+t+'</h3><p>'+desc[j+1]+'</p></button>').join('')+'</div><div class=duo><article><div class=tag>スキルの記録　 /　 '+done.size+' ポイント取得済み</div><h3>'+(n<0?'全項目を記録済み':(n+1)+'点目に選ぶ技')+'</h3><p>'+(steps[n]||'振り分け完了')+'</p><button class=cta onclick="go(3);jump()">この技の効果を見る →</button></article><article><div class=tag>保存した記事　 /　 '+saved.size+'</div><h3>しおり</h3>'+(saved.size?Array.from(saved).map(n=>'<button class=link onclick="openGuide('+n+')">'+records[n][0]+' ↗</button>').join(''):'<p>記事を開き、最後の「☆ しおりに追加」を押してください。次からはここで記事を選べます。</p>')+'</article></div><section><h3>遊びながら調べたいとき</h3><p>装備の画面を開いたまま、見本と見比べることもできます。</p><div class=row><button onclick="showLex()">用語を調べる</button><button onclick="go(2);visit(\'itemExample\')">鎌の数字を図で読む</button><button onclick="go(4);visit(\'rarities\')">装備の色の違いを見る</button></div><h3>よくある疑問</h3>'+[sheets[2][0],sheets[4][0],sheets[3][0],sheets[5][0]].map(guide).join('')+'<br>'+sources.replace('</details>','<p>'+references.map(([t,u])=>'<a href="'+u+'">'+t+'</a>').join('<br>')+'</p></details>')+'</section>'
+ return welcome()+hudLink()+'<h3>場面に合わせて読む</h3><div class=grid>'+titles.slice(1).map((t,j)=>'<button class=card onclick="go('+(j+1)+')"><span>↗</span><code>0'+(j+1)+'　 /　 '+(j==5?tales.length+' 章・項目':sheets[j+1].length+' 項目')+'</code><h3>'+t+'</h3><p>'+desc[j+1]+'</p></button>').join('')+'</div><div class=duo><article><div class=tag>スキルの記録　 /　 '+done.size+' ポイント取得済み</div><h3>'+(n<0?'全項目を記録済み':(n+1)+'点目に選ぶ技')+'</h3><p>'+(steps[n]||'振り分け完了')+'</p><button class=cta onclick="go(3);jump()">この技の効果を見る →</button></article><article><div class=tag>保存した記事　 /　 '+saved.size+'</div><h3>しおり</h3>'+(saved.size?Array.from(saved).map(n=>'<button class=link onclick="openGuide('+n+')">'+records[n][0]+' ↗</button>').join(''):'<p>記事を開き、最後の「☆ しおりに追加」を押してください。次からはここで記事を選べます。</p>')+'</article></div><section><h3>遊びながら調べたいとき</h3><p>装備の画面を開いたまま、見本と見比べることもできます。</p><div class=row><button onclick="showLex()">用語を調べる</button><button onclick="go(2);visit(\'itemExample\')">鎌の数字を図で読む</button><button onclick="go(4);visit(\'rarities\')">装備の色の違いを見る</button></div><h3>よくある疑問</h3>'+[sheets[2][0],sheets[4][0],sheets[3][0],sheets[5][0]].map(guide).join('')+'<br>'+sources.replace('</details>','<p>'+references.map(([t,u])=>'<a href="'+u+'">'+t+'</a>').join('<br>')+'</p></details>')+'</section>'
 }
 function render(i){
  $('view').innerHTML=i?'<section><small>旅人の攻略手帳　 /　 0'+i+'</small><h2>'+titles[i]+'</h2>'+(i==6?chapters():build(i))+'<br><div class=row>'+btn(0)+btn(i%6+1)+'</div></section>':home()
