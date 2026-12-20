@@ -16,7 +16,7 @@ input{width:100%;font-size:16px;cursor:text;padding:16px 20px}#search{position:r
 details{padding:0 20px;margin:8px 0}summary{cursor:pointer;font-weight:600;list-style:none;padding:16px 24px 16px 0;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:'＋';position:absolute;right:0;font-weight:400}details[open]>summary:after{content:'−'}details p{margin:0 0 20px;white-space:pre-line}
 section{max-width:820px;margin:40px auto 80px}section h3{margin-top:32px}.cta{color:var(--white);background:var(--orange);border:0}.cta:hover{background:var(--hover)}button:disabled{opacity:.45}.row{flex-wrap:wrap}progress{width:100%;accent-color:var(--orange)}label{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:6px 0;cursor:pointer}label input{width:20px;flex:none;accent-color:var(--fg)}label:has(:checked){color:var(--sub)}a{color:inherit;text-underline-offset:4px}footer{border-top:1px solid var(--line);padding:24px 0 64px;margin-top:80px}
 @media(max-width:1023px){h1{font-size:56px}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:767px){#menu{display:block;font-size:20px}nav{display:none}nav.show{position:absolute;top:64px;left:0;width:100%;background:var(--bg);display:grid;padding:12px;border-bottom:1px solid var(--line)}.bar{gap:4px}.bar select{margin-left:auto;padding:0 6px}}
+@media(max-width:1030px){#menu{display:block;font-size:20px}nav{display:none}nav.show{position:absolute;top:64px;left:0;width:100%;background:var(--bg);display:grid;padding:12px;border-bottom:1px solid var(--line)}.bar{gap:4px}.bar select{margin-left:auto;padding:0 6px}}
 @media(max-width:639px){h1,h2{font-size:32px}.hero{padding:32px 0 0}.hero p{max-width:none;margin-bottom:0}.hero svg{display:block;position:relative;margin:-12px 0 0 auto;width:83%;max-height:150px}.grid{grid-template-columns:1fr;gap:12px;margin-top:16px}.card,article{padding:16px}.card h3{margin:8px 0}.card p{font-size:14px}section{margin-top:24px}details{padding:0 14px}.logo{font-size:15px}.tag{font-size:11px}}
 .sheet{margin:20px 0}.sheet h3{margin:12px 0}.pair{display:grid;grid-template-columns:30% 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.pair span{color:var(--sub)}.pair b{font-size:14px;font-weight:600}.pair button,.link{background:none;padding:0;text-align:left;border:0;text-decoration:underline;text-underline-offset:4px}.link{display:block;width:100%}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.duo>*{min-width:0}.duo input{margin-top:8px}#diff{color:var(--fg);font-weight:600}
 .dock{position:sticky;top:64px;background:var(--bg);display:flex;gap:8px;padding:8px 0 12px;z-index:3;margin-bottom:8px}.dock select{flex:1;min-width:0}.dock button{flex:none}
@@ -48,8 +48,11 @@ dialog{background:var(--paper);color:var(--fg);width:min(560px,94vw);max-height:
 .gaugeRow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.gaugeRow p{margin:3px 0;font-size:15px}.gaugeRow svg{width:44px;height:44px;flex:none}.hudGuide details{padding:0 12px}.hudGuide details small{display:block;line-height:1.65}.hudGuide details .gaugeRow:last-child{padding-bottom:20px}
 @media(prefers-reduced-motion:reduce){.liquid{transition:none}}
 .hudLink{width:100%;padding:12px 14px;justify-content:center;margin:12px 0}.hudLink span:last-child{font-size:14px;text-decoration:underline;text-underline-offset:4px}.explain:has(.globe){white-space:nowrap}.orbSwitch button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#guideBack{padding:0 12px;white-space:nowrap;flex:none}.bar .logo{white-space:nowrap}
+@media(max-width:1030px){.bar .logo{margin-right:auto}.bar select{min-width:0}}
+@media(max-width:480px){#guideBack:not([hidden])+.logo span{display:none}#guideBack{padding:0 10px}#guideBack:not([hidden])+.logo i{margin:0 3px}.bar #guideBack:not([hidden])~select{max-width:45%}}
 </style>
-<header><div class=bar><button class="plain logo" onclick="go(0)"><i>Ⅳ</i>旅人の攻略手帳</button><nav id=nav></nav><select aria-label="配色" id=theme><option value=auto>端末に合わせる</option><option value=light>☀ ライト</option><option value=dark>☾ ダーク</option></select><button id=menu aria-label="目次" onclick="nav.classList.toggle('show')">☰</button></div></header>
+<header><div class=bar><button type=button id=guideBack hidden onclick="returnToPrevious()">← 戻る</button><button class="plain logo" aria-label="旅人の攻略手帳 ホーム" onclick="go(0)"><i>Ⅳ</i><span>旅人の攻略手帳</span></button><nav id=nav></nav><select aria-label="配色" id=theme><option value=auto>端末に合わせる</option><option value=light>☀ ライト</option><option value=dark>☾ ダーク</option></select><button id=menu aria-label="目次" onclick="nav.classList.toggle('show')">☰</button></div></header>
 <main><div class=hero id=hero><div class=tag>NINTENDO SWITCH 2　 /　 SEASON 16</div><h1>ディアブロ IV<br>初心者ガイド</h1><p>骸骨の仲間と一緒に戦う方法を、<br>最初の一振りから順に説明します。</p><div class=tag>天因人果　 ·　 2026.12.20　 /　 3.3.1</div>
 <svg viewBox="0 0 540 340" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="329" cy="150" r="105" fill="var(--orange)"/><g id=art fill="currentColor"></g></svg></div>
 <div id=search><input id=q type=search placeholder="例：赤い球、骸骨が増えない" aria-label="用語や装備を検索（物語を除く）"></div><div id=view></div></main>
@@ -263,8 +266,51 @@ const sources=`<details><summary>参照資料と対応バージョン</summary><
 <a href="https://senseos.gg/guides/diablo-4/diablo-4-skill-tree-and-skill-points/">SenseOS ｜ ポイントと解放条件</a><br>
 <a href="https://infinitybuilds.gg/en/guides/s16-common-season-issues">InfinityBuilds ｜ 終盤の装備</a><br>
 <a href="https://news.blizzard.com/en-us/article/24267731/a-light-extinguished-a-tribute">物語資料（ネタバレあり）</a> ・ <a href="https://en.wikipedia.org/wiki/Diablo_IV:_Lord_of_Hatred">拡張のあらすじ（結末あり）</a></p></details>`
-let page=0
-function go(i){page=i;$('q').value='';$('nav').classList.remove('show');Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-current',j==i));$('hero').hidden=!!i;$('search').hidden=i==6;$('search').style.marginTop=i?'24px':'0'
+let page=0,query=''
+const trail=[]
+function syncBack(){
+ const previous=trail.at(-1),button=$('guideBack')
+ button.hidden=!previous
+ if(!previous)return
+ const destination=previous.query?'検索結果':titles[previous.page]
+ button.title=destination+'に戻る'
+ button.setAttribute('aria-label','戻る（'+destination+'）')
+}
+function remember(){
+ const opened=[]
+ $('view').querySelectorAll('details').forEach((el,i)=>{if(el.open)opened.push(i)})
+ const fields={}
+ for(const id of ['cat','term','oldDps','newDps'])if($(id))fields[id]=$(id).value
+ const scene=Array.from(document.querySelectorAll('.orbSwitch button')).findIndex(b=>b.getAttribute('aria-pressed')==='true')
+ trail.push({page,query,y:window.scrollY,opened,fields,scene,imprinted:$('orange')?.getAttribute('aria-pressed')==='true'})
+ if(trail.length>80)trail.shift()
+ syncBack()
+}
+function returnToPrevious(){
+ const prev=trail.pop()
+ if(!prev)return
+ $('q').blur()
+ showPage(prev.page)
+ if(prev.query){
+  query=prev.query
+  $('q').value=query
+  drawResults(norm(query.trim()))
+ }
+ for(const [id,value] of Object.entries(prev.fields))if($(id))$(id).value=value
+ if($('term'))filterLex()
+ if($('oldDps'))calc()
+ if(prev.scene>=0)orbDemo(prev.scene)
+ if(prev.imprinted)imprintDemo(true)
+ const details=$('view').querySelectorAll('details')
+ for(const n of prev.opened)if(details[n])details[n].open=true
+ syncBack()
+ window.scrollTo(0,prev.y)
+}
+function go(i,article=false){
+ if(i!==page||query||article)remember()
+ showPage(i)
+}
+function showPage(i){query='';page=i;$('q').value='';$('nav').classList.remove('show');Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-current',j==i));$('hero').hidden=!!i;$('search').hidden=i==6;$('search').style.marginTop=i?'24px':'0'
 render(i)
 if(i==3)update();window.scrollTo(0,0)}
 const searchExamples=[
@@ -280,13 +326,20 @@ const searchExamples=[
  ['負け続け','すぐ死ぬ 勝てない 死んでしまう 敵が強い'],
  ['表の見方','どれに振る 振り方 何に振る スキルの振り方']]
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
-$('q').oninput=function(){let s=norm(this.value.trim());if(!s){go(page);return}
+$('q').oninput=function(){
+ const s=norm(this.value.trim())
+ if(!s){if(query)returnToPrevious();return}
+ if(!query)remember()
+ query=this.value
+ drawResults(s)
+}
+function drawResults(s){
 $('hero').hidden=true;window.scrollTo(0,0);let html='',n=0
 const hits=words.filter(w=>s.split(/\s+/).every(k=>norm(w.term).includes(k)))
 if(hits.length){html='<h3>用語早見辞典</h3>'+lexRows(hits);n=hits.length}
 for(let i=1;i<=5;i++){let l=Object.values(data[i]).flat();if(i==3)l=l.concat(steps.map((x,j)=>['第'+(j+1)+'点　'+x,hint(j)+'\n'+effect(j).slice(2,4).join('\n')]))
 let hit=l.filter(x=>s.split(/\s+/).every(k=>norm(x.join(' ')+' '+(searchExamples.find(([prefix])=>x[0].startsWith(prefix))?.[1]||'')).includes(k)));n+=hit.length;if(hit.length)html+='<h3>'+btn(i)+'</h3>'+hit.map(guide).join('')}
-$('view').innerHTML='<section><div class=row><small>検索結果 '+n+'件 ・ 物語を除く</small><button onclick="go(page)">検索を閉じる</button></div>'+(/球|玉|らいふ|精髄|青げーじ/.test(s)?hudLink():'')+(html||'<p>「赤い球」「骸骨が増えない」「装備の色」など、画面に見えるものや起きていることでも探せます。</p>')+'</section>'}
+$('view').innerHTML='<section><div class=row><small>検索結果 '+n+'件 ・ 物語を除く</small><button onclick="returnToPrevious()">検索を閉じる</button></div>'+(/球|玉|らいふ|精髄|青げーじ/.test(s)?hudLink():'')+(html||'<p>「赤い球」「骸骨が増えない」「装備の色」など、画面に見えるものや起きていることでも探せます。</p>')+'</section>'}
 const extra=`1|進行順に見る冒険の手引き
 最初の30分 ｜ 何を覚える？|最初の30分は、敵の攻撃を避けることと、覚えた技を自分で使えることを目標にしてみましょう。|雪道で敵に会ったら、左スティックで敵のほうを向きます。〈鎌切り〉は自分の目の前を攻撃する技です。届かなければ少しだけ近づいてみましょう。|敵が大きく振りかぶったら、いったん攻撃ボタンを離して横へ動きます。歩いて間に合わないときに回避を使います。敵の正面に立ち続けないのがコツです。|新しい技を覚えたら、画面下にその技の絵があるか確認します。絵がなければスキル画面でボタンに割り当ててください。画面下に表示されたボタンを押して技が出れば準備完了です。
 最初の街 ｜ 買い物と整理の順番|街に着いたら、最初にバッグを開いてみましょう。まだ何も身に着けていない場所があれば、拾った装備を一つ選んで装備してみてください。|次は武器です。同じ種類の鎌が二つあれば、まず「毎秒ダメージ」を見比べます。どちらがよいか迷ったら、もう一方を街の保管箱に入れます。後から取り出して試せます。|最後に地図で鍛冶屋を探します。いらない装備を一つだけ「分解」してみましょう。元の装備がなくなり、代わりに装備を強くするための素材が手に入ります。初めてのときは、まとめて分解せず一つずつ選ぶと安心です。
@@ -455,7 +508,7 @@ const lessons=[null,
  ['バッグに箱が入ったら','報酬が箱に入った状態で渡されることがあります。街で持ち物に空きを作り、箱を選んで開きます。装備が地面に出たら、それも拾ってください。','鍵・紋章','箱や書巻、鍵の使い方を見る'],
  ['シーズン画面にお知らせが出たら','今季の目標を達成しているかもしれません。シーズン画面で達成済みの目標を確認し、受け取れる報酬を選びましょう。技を強くするポイントをもらえることもあります。','シーズンランク','シーズンランクと報酬の関係を見る']]]
 ]
-function showHud(){go(2);visit('hud')}
+function showHud(){go(2,true);visit('hud')}
 function hudLink(){return '<button class="glance hudLink" onclick="showHud()"><span>'+globe('life')+'ライフ</span><span>'+globe('spirit')+'精髄</span><span>球の見方を図で確認 ›</span></button>'}
 function opening(i){
  const [t,intro,rows]=lessons[i]
@@ -635,7 +688,7 @@ function filterLex(){
  $('terms').innerHTML='<p>'+l.length+' 件　 ·　 タップで詳しい解説へ</p>'+(l.length?lexRows(l):'別のキーワードか「全分類」を試してください。')
 }
 function lexicon(){return '<details id=lex><summary>用語を名前から探す　'+words.length+'語</summary><div class=row><input id=term type=search placeholder="用語で絞り込み" aria-label="辞典を絞り込み" oninput="filterLex()"><select id=cat aria-label="辞典の分類" onchange="filterLex()"><option value="">全分類</option>'+[...new Set(words.map(w=>w.category))].map(c=>'<option>'+c+'</option>').join('')+'</select></div><div id=terms></div></details>'}
-function showLex(){go(2);$('lex').open=true;locate($('lex'))}
+function showLex(){go(2,true);$('lex').open=true;locate($('lex'))}
 const route=[
  ['作成時','シーズンの領域でネクロマンサーを作る','どこから始める'],
  ['最初の街','地面の紋章を調べて、街へ戻れるようにする','ウェイポイント'],
@@ -688,7 +741,7 @@ function guide([t,p]){
  return '<details class=guide data-id="'+n+'"><summary>'+t+'</summary><div class=inside>'+parts.filter(Boolean).map((s,j)=>'<p class="'+(j?'':'lead')+'">'+explainText(s,n,seen)+'</p>').join('')+(n>=0?'<button onclick="bookmark('+n+',this)">'+(saved.has(n)?'★ 保存済み　解除する':'☆ しおりに追加')+'</button>':'<button onclick="go(3);pointTo('+parseInt(t.slice(1),10)+')">このポイントを表で見る</button>')+'</div></details>'
 }
 function locate(el){if(!el)return;el.scrollIntoView({block:'start'})}
-function openGuide(n){let i=sheets.findIndex(l=>l&&l.includes(records[n]));go(i);let e=document.querySelector('[data-id="'+n+'"]');e.open=true;locate(e)}
+function openGuide(n){let i=sheets.findIndex(l=>l&&l.includes(records[n]));go(i,true);let e=document.querySelector('[data-id="'+n+'"]');e.open=true;locate(e)}
 function shortcut(key,title){let n=records.findIndex(([t])=>t.startsWith(key));return '<button onclick="openGuide('+n+')">'+title+' ↗</button>'}
 const links=[
 [['アイテムパワー','アイテムパワーとは？'],['スキルが灰色','召喚できない'],['装備する','バッグが満杯'],['トーメント','Lv70から']],
